@@ -1,0 +1,2154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shubh Vivah | Abinash &amp; Pratikhya</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Great+Vibes&family=Noto+Sans+Oriya:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ivory: #F9EFE0;
+      --cream: #F3E4CC;
+      --maroon: #7D0A0A;
+      --maroon-deep: #4E0505;
+      --gold: #C9972C;
+      --gold-light: #E5C158;
+      --gold-pale: #F7E39B;
+      --saffron: #D96B1A;
+      --royal-blue: #1C4B82;
+      --magenta: #A61C58;
+      --teal: #115E63;
+      --teal-dark: #0A3E42;
+      --text-dark: #3B1A12;
+      --shadow-royal: 0 18px 45px rgba(78, 5, 5, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Playfair Display', Georgia, serif;
+      background-color: var(--ivory);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      line-height: 1.6;
+      background-image:
+        radial-gradient(circle at 25% 25%, rgba(201, 151, 44, 0.08) 2px, transparent 2px),
+        radial-gradient(circle at 75% 75%, rgba(125, 10, 10, 0.05) 1.5px, transparent 1.5px);
+      background-size: 48px 48px;
+    }
+
+    body.curtain-locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    .font-cinzel { font-family: 'Cinzel Decorative', serif; }
+    .font-script { font-family: 'Great Vibes', cursive; }
+    .font-odia { font-family: 'Noto Sans Oriya', sans-serif; }
+
+    /* ================= 1. OPENING PALACE DOORS CURTAIN ================= */
+    #curtain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      perspective: 2200px;
+      pointer-events: auto;
+      transition: opacity 0.9s ease 0.9s, visibility 0.9s ease 0.9s;
+    }
+
+    #curtain-overlay.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .door {
+      position: relative;
+      width: 50%;
+      height: 100%;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(0,0,0,0.12) 0px,
+          rgba(0,0,0,0.12) 2px,
+          transparent 2px,
+          transparent 18px
+        ),
+        linear-gradient(135deg, #2B120C 0%, #4A1C12 45%, #240D08 100%);
+      border: 10px solid var(--teal-dark);
+      box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.8), 0 0 40px rgba(0,0,0,0.7);
+      transition: transform 1.6s cubic-bezier(0.77, 0, 0.175, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .door-left {
+      transform-origin: left center;
+      border-right: 4px solid var(--gold);
+    }
+
+    .door-right {
+      transform-origin: right center;
+      border-left: 4px solid var(--gold);
+    }
+
+    #curtain-overlay.opened .door-left {
+      transform: rotateY(-108deg);
+    }
+
+    #curtain-overlay.opened .door-right {
+      transform: rotateY(108deg);
+    }
+
+    /* Teal & Gold Floral Border Panels */
+    .door-border-panel {
+      position: absolute;
+      inset: 18px;
+      border: 3px solid var(--gold);
+      background:
+        linear-gradient(var(--teal), var(--teal)) top / 100% 18px no-repeat,
+        linear-gradient(var(--teal), var(--teal)) bottom / 100% 18px no-repeat,
+        linear-gradient(var(--teal), var(--teal)) left / 18px 100% no-repeat,
+        linear-gradient(var(--teal), var(--teal)) right / 18px 100% no-repeat;
+      box-shadow: inset 0 0 0 2px var(--gold-light), inset 0 0 40px rgba(201, 151, 44, 0.25);
+      pointer-events: none;
+    }
+
+    .door-inner-arch {
+      position: absolute;
+      inset: 58px 42px;
+      border: 2px solid rgba(229, 193, 88, 0.65);
+      border-radius: 180px 180px 12px 12px;
+      background: radial-gradient(circle at center, rgba(17, 94, 99, 0.35), rgba(43, 18, 12, 0.85));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .door-stud {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #FFF2B2, var(--gold), #6B4A0B);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.6);
+    }
+
+    /* Central glowing crest */
+    #curtain-center-ui {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    #curtain-overlay.opened + #curtain-center-ui {
+      opacity: 0;
+      transform: scale(1.12);
+      visibility: hidden;
+    }
+
+    .am-crest-btn-wrap {
+      pointer-events: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .am-crest {
+      width: 156px;
+      height: 156px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #FFF3C4, var(--gold-light) 35%, var(--gold) 70%, #7C560D 100%);
+      border: 4px solid var(--gold-pale);
+      box-shadow:
+        0 0 35px rgba(229, 193, 88, 0.85),
+        0 0 80px rgba(201, 151, 44, 0.45),
+        inset 0 0 22px rgba(78, 5, 5, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: crestGlow 2.8s ease-in-out infinite alternate;
+    }
+
+    .am-crest-inner {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--maroon) 0%, var(--maroon-deep) 100%);
+      border: 2px solid var(--gold-light);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-pale);
+    }
+
+    @keyframes crestGlow {
+      from { box-shadow: 0 0 28px rgba(229, 193, 88, 0.65), 0 0 60px rgba(201, 151, 44, 0.35); transform: scale(1); }
+      to { box-shadow: 0 0 48px rgba(247, 227, 155, 0.95), 0 0 110px rgba(201, 151, 44, 0.6); transform: scale(1.04); }
+    }
+
+    .btn-royal {
+      background: linear-gradient(135deg, var(--maroon) 0%, #A31414 50%, var(--maroon-deep) 100%);
+      color: var(--gold-pale);
+      border: 2px solid var(--gold-light);
+      padding: 14px 36px;
+      border-radius: 999px;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(78, 5, 5, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .btn-royal:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 14px 34px rgba(125, 10, 10, 0.55), 0 0 20px rgba(229, 193, 88, 0.45);
+    }
+
+    /* Global Falling Rose Petals Canvas */
+    #petals-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    /* Floating Music Toggle */
+    #music-toggle {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1000;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-light);
+      background: radial-gradient(circle at 35% 35%, #9B1111, var(--maroon-deep));
+      color: var(--gold-pale);
+      box-shadow: 0 8px 25px rgba(78, 5, 5, 0.45);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    #music-toggle:hover {
+      transform: scale(1.08);
+    }
+
+    #music-toggle.playing {
+      animation: musicPulse 2s infinite;
+    }
+
+    @keyframes musicPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(229, 193, 88, 0.7), 0 8px 25px rgba(78,5,5,0.45); }
+      50% { box-shadow: 0 0 0 14px rgba(229, 193, 88, 0), 0 8px 25px rgba(78,5,5,0.45); }
+    }
+
+    /* ================= COMMON SECTION STYLES ================= */
+    section {
+      position: relative;
+      padding: 88px 20px;
+      overflow: hidden;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+
+    .section-eyebrow {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(1.9rem, 4vw, 2.6rem);
+      color: var(--gold);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.75rem, 4.2vw, 2.85rem);
+      color: var(--maroon);
+      letter-spacing: 0.08em;
+      font-weight: 700;
+    }
+
+    .section-odia {
+      font-family: 'Noto Sans Oriya', sans-serif;
+      color: #6B3A24;
+      font-size: clamp(1.05rem, 2.4vw, 1.25rem);
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    .gold-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 16px auto 0;
+      max-width: 280px;
+    }
+
+    .gold-divider span {
+      height: 1.5px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .gold-divider i {
+      width: 10px;
+      height: 10px;
+      transform: rotate(45deg);
+      background: var(--gold);
+      display: inline-block;
+      box-shadow: 0 0 8px rgba(201,151,44,0.6);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ================= 2. HERO SECTION ================= */
+    #hero {
+      min-height: 100vh;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 38%, #FFF6D6 0%, #F9D99A 24%, #EFA46B 52%, #C76853 76%, #7D2D3B 100%);
+    }
+
+    .hero-rays {
+      position: absolute;
+      inset: -30%;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(255, 245, 200, 0.14) 0deg 6deg,
+        transparent 6deg 18deg
+      );
+      animation: slowSpin 90s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 5;
+      padding: 96px 20px 150px;
+      max-width: 920px;
+    }
+
+    .hero-top-tag {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.1rem, 4.5vw, 3.1rem);
+      color: var(--maroon);
+      text-shadow: 0 2px 12px rgba(255, 246, 214, 0.9);
+    }
+
+    .hero-odia-tag {
+      font-family: 'Noto Sans Oriya', sans-serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+      color: var(--maroon-deep);
+      font-weight: 700;
+      margin-bottom: 18px;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-names {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(2.4rem, 7vw, 5.2rem);
+      line-height: 1.12;
+      font-weight: 900;
+      color: var(--maroon-deep);
+      text-shadow: 0 3px 0 rgba(247, 227, 155, 0.75), 0 12px 30px rgba(125, 10, 10, 0.28);
+      letter-spacing: 0.04em;
+    }
+
+    .hero-amp {
+      display: block;
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.8rem, 6vw, 4.6rem);
+      color: #8F5B0B;
+      margin: 4px 0;
+      font-weight: 400;
+    }
+
+    .hero-date-pill {
+      display: inline-block;
+      margin: 22px auto 34px;
+      padding: 10px 28px;
+      border-radius: 999px;
+      background: rgba(78, 5, 5, 0.85);
+      border: 1.5px solid var(--gold-light);
+      color: var(--gold-pale);
+      font-size: 0.95rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .scroll-down-btn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--maroon-deep);
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      font-weight: 700;
+      animation: bounceDown 2.2s ease-in-out infinite;
+    }
+
+    .scroll-down-btn svg {
+      width: 26px;
+      height: 26px;
+      stroke: var(--maroon);
+    }
+
+    @keyframes bounceDown {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+
+    .palace-silhouette {
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: auto;
+      max-height: 210px;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* ================= 3. BLESSINGS & MANDALAS ================= */
+    #blessings {
+      background: linear-gradient(180deg, var(--ivory) 0%, #F4E6CE 100%);
+      text-align: center;
+      padding: 110px 20px;
+    }
+
+    .mandala-corner {
+      position: absolute;
+      width: clamp(220px, 34vw, 420px);
+      height: clamp(220px, 34vw, 420px);
+      opacity: 0.2;
+      pointer-events: none;
+      animation: slowSpin 75s linear infinite;
+    }
+
+    .mandala-tl { top: -110px; left: -110px; }
+    .mandala-br { bottom: -110px; right: -110px; animation-direction: reverse; }
+
+    .blessings-card {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 52px 32px;
+      border-radius: 28px;
+      background: rgba(255, 250, 240, 0.78);
+      border: 2px solid rgba(201, 151, 44, 0.45);
+      box-shadow: var(--shadow-royal);
+      backdrop-filter: blur(4px);
+    }
+
+    .blessings-text {
+      font-size: clamp(1.1rem, 2.3vw, 1.38rem);
+      color: var(--text-dark);
+      margin-top: 20px;
+      font-style: italic;
+    }
+
+    .blessings-odia {
+      font-family: 'Noto Sans Oriya', sans-serif;
+      font-size: clamp(1.12rem, 2.3vw, 1.35rem);
+      color: var(--maroon);
+      margin-top: 14px;
+      font-weight: 600;
+    }
+
+    /* ================= 4. COUNTDOWN TIMER ================= */
+    #countdown {
+      background: linear-gradient(180deg, #F4E6CE 0%, var(--ivory) 100%);
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .arch-card {
+      position: relative;
+      border-radius: 140px 140px 18px 18px;
+      padding: 46px 16px 28px;
+      text-align: center;
+      color: #FFF9EE;
+      border: 4px solid var(--gold-light);
+      box-shadow: 0 14px 32px rgba(78, 5, 5, 0.25), inset 0 0 0 3px rgba(255, 243, 196, 0.35);
+      transition: transform 0.3s ease;
+    }
+
+    .arch-card:hover { transform: translateY(-6px); }
+
+    .arch-card::before {
+      content: "";
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold-pale);
+      box-shadow: 0 0 10px var(--gold-light);
+    }
+
+    .arch-days { background: linear-gradient(160deg, #E87D22, #B84D0C); }
+    .arch-hours { background: linear-gradient(160deg, #275EA1, #133561); }
+    .arch-minutes { background: linear-gradient(160deg, #C92A70, #7A103E); }
+    .arch-seconds { background: linear-gradient(160deg, #A81414, #630707); }
+
+    .cd-number {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .cd-label {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--gold-pale);
+      font-weight: 600;
+    }
+
+    #countdown-status {
+      text-align: center;
+      margin-top: 24px;
+      font-family: 'Great Vibes', cursive;
+      font-size: 2rem;
+      color: var(--maroon);
+    }
+
+    /* ================= 5. SCRATCH-TO-REVEAL CARD ================= */
+    #save-the-date {
+      background: linear-gradient(180deg, var(--ivory) 0%, #F1DFC2 100%);
+      text-align: center;
+    }
+
+    .scratch-wrapper {
+      position: relative;
+      width: min(100%, 440px);
+      height: 210px;
+      margin: 0 auto;
+      border-radius: 22px;
+      border: 4px solid var(--gold);
+      box-shadow: var(--shadow-royal);
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--maroon-deep) 0%, var(--maroon) 100%);
+      user-select: none;
+      touch-action: none;
+    }
+
+    .scratch-secret {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: var(--gold-pale);
+      text-align: center;
+    }
+
+    .scratch-secret .date-big {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.5rem, 4vw, 2.05rem);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .scratch-secret .place {
+      margin-top: 6px;
+      font-size: 1.05rem;
+      letter-spacing: 0.12em;
+      color: #FDEBC8;
+    }
+
+    #scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      z-index: 2;
+      transition: opacity 0.5s ease;
+    }
+
+    .scratch-controls {
+      margin-top: 18px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn-outline-gold {
+      background: transparent;
+      color: var(--maroon);
+      border: 1.5px solid var(--gold);
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-outline-gold:hover {
+      background: var(--gold);
+      color: #FFFDF7;
+    }
+
+    /* ================= 6. GROOM & BRIDE ================= */
+    #couple {
+      background: linear-gradient(180deg, #F1DFC2 0%, var(--ivory) 100%);
+    }
+
+    .couple-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .couple-card {
+      text-align: center;
+    }
+
+    .couple-arch {
+      position: relative;
+      border-radius: 220px 220px 20px 20px;
+      padding: 18px 18px 0;
+      border: 5px solid var(--gold-light);
+      box-shadow: var(--shadow-royal);
+      overflow: hidden;
+      transition: transform 0.4s ease;
+    }
+
+    .couple-card:hover .couple-arch {
+      transform: translateY(-6px);
+    }
+
+    .couple-arch.groom {
+      background: linear-gradient(180deg, #E87D22 0%, #9E3E0B 100%);
+    }
+
+    .couple-arch.bride {
+      background: linear-gradient(180deg, #275EA1 0%, #102D54 100%);
+    }
+
+    .couple-portrait {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 200px 200px 10px 10px;
+      background: radial-gradient(circle at 50% 35%, #FFF2CC 0%, #E7C37A 42%, #8C4A1C 100%);
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      transition: transform 0.5s ease;
+    }
+
+    .couple-arch.bride .couple-portrait {
+      background: radial-gradient(circle at 50% 35%, #FFEAF2 0%, #D9A7C7 38%, #2C3E6E 100%);
+    }
+
+    .couple-card:hover .couple-portrait svg,
+    .couple-card:hover .couple-portrait img {
+      transform: scale(1.06);
+    }
+
+    .couple-portrait svg {
+      width: 92%;
+      height: 92%;
+      transition: transform 0.5s ease;
+    }
+
+    .couple-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .couple-role {
+      margin-top: 20px;
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.95rem;
+      color: var(--gold);
+    }
+
+    .couple-name {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      color: var(--maroon);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .couple-odia {
+      font-family: 'Noto Sans Oriya', sans-serif;
+      color: #6B3A24;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    /* ================= 7. EVENTS TIMELINE ================= */
+    #events {
+      background: linear-gradient(180deg, var(--ivory) 0%, #F3E2C6 100%);
+    }
+
+    .timeline-container {
+      position: relative;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 0 40px;
+    }
+
+    .timeline-thread {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 3px;
+      transform: translateX(-50%);
+      background: repeating-linear-gradient(
+        180deg,
+        var(--gold) 0px,
+        var(--gold) 12px,
+        rgba(201,151,44,0.35) 12px,
+        rgba(201,151,44,0.35) 18px
+      );
+    }
+
+    #floating-doli {
+      position: absolute;
+      left: 50%;
+      top: 20px;
+      transform: translate(-50%, 0);
+      width: 58px;
+      height: 58px;
+      z-index: 6;
+      filter: drop-shadow(0 6px 12px rgba(78, 5, 5, 0.35));
+      transition: top 0.15s linear;
+      pointer-events: none;
+    }
+
+    .timeline-item {
+      position: relative;
+      width: 50%;
+      padding: 20px 44px;
+    }
+
+    .timeline-item.left { left: 0; text-align: right; }
+    .timeline-item.right { left: 50%; text-align: left; }
+
+    .velvet-scroll {
+      position: relative;
+      background: linear-gradient(160deg, #8F0D0D 0%, var(--maroon-deep) 100%);
+      color: var(--ivory);
+      border: 2px solid var(--gold-light);
+      border-radius: 14px;
+      padding: 28px 26px;
+      box-shadow: 0 14px 30px rgba(78, 5, 5, 0.32);
+    }
+
+    .velvet-scroll::before,
+    .velvet-scroll::after {
+      content: "";
+      position: absolute;
+      left: -14px;
+      right: -14px;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #8C5E0E, var(--gold-pale), var(--gold), var(--gold-pale), #8C5E0E);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .velvet-scroll::before { top: -8px; }
+    .velvet-scroll::after { bottom: -8px; }
+
+    .event-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.45rem;
+      color: var(--gold-pale);
+      font-weight: 700;
+    }
+
+    .event-odia {
+      font-family: 'Noto Sans Oriya', sans-serif;
+      font-size: 1.05rem;
+      color: #F6D889;
+      margin: 4px 0 8px;
+    }
+
+    .event-meta {
+      font-size: 0.96rem;
+      color: #F9EFE0;
+      opacity: 0.92;
+      margin-top: 6px;
+    }
+
+    /* ================= 8. 3D PHOTO GALLERY CAROUSEL ================= */
+    #gallery {
+      background: linear-gradient(180deg, #F3E2C6 0%, var(--ivory) 100%);
+      text-align: center;
+    }
+
+    .carousel-stage {
+      position: relative;
+      height: 390px;
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1200px;
+      touch-action: pan-y;
+    }
+
+    .gallery-slide {
+      position: absolute;
+      width: min(72vw, 310px);
+      height: 340px;
+      border-radius: 170px 170px 18px 18px;
+      border: 6px solid var(--gold-light);
+      box-shadow: 0 18px 40px rgba(78, 5, 5, 0.32);
+      overflow: hidden;
+      background: var(--maroon-deep);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease, z-index 0.6s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      cursor: pointer;
+    }
+
+    .gallery-slide.active {
+      transform: translateX(0) scale(1.06);
+      opacity: 1;
+      z-index: 5;
+    }
+
+    .gallery-slide.prev {
+      transform: translateX(-82%) scale(0.84) rotateY(16deg);
+      opacity: 0.72;
+      z-index: 3;
+    }
+
+    .gallery-slide.next {
+      transform: translateX(82%) scale(0.84) rotateY(-16deg);
+      opacity: 0.72;
+      z-index: 3;
+    }
+
+    .gallery-slide.hidden-slide {
+      transform: scale(0.6);
+      opacity: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .slide-art {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide-caption {
+      position: relative;
+      z-index: 2;
+      padding: 18px 14px 16px;
+      background: linear-gradient(transparent, rgba(43, 8, 8, 0.92));
+      color: var(--gold-pale);
+    }
+
+    .slide-caption h4 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1rem;
+      letter-spacing: 0.06em;
+    }
+
+    .slide-caption p {
+      font-size: 0.85rem;
+      color: #F7E8D0;
+      font-style: italic;
+    }
+
+    .carousel-controls {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .carousel-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: var(--maroon);
+      color: var(--gold-pale);
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .carousel-btn:hover { transform: scale(1.1); background: var(--maroon-deep); }
+
+    #slide-counter {
+      font-family: 'Cinzel Decorative', serif;
+      color: var(--maroon);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+
+    .carousel-dots {
+      margin-top: 14px;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(125, 10, 10, 0.25);
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .dot.active {
+      width: 26px;
+      border-radius: 999px;
+      background: var(--maroon);
+    }
+
+    /* ================= 9. PRE-WEDDING TEASER FRAME ================= */
+    #teaser {
+      background: linear-gradient(180deg, var(--ivory) 0%, #EFE0C4 100%);
+      text-align: center;
+    }
+
+    .baroque-frame {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, #8B5E0B, var(--gold-pale), var(--gold), #8B5E0B);
+      box-shadow: var(--shadow-royal);
+    }
+
+    .baroque-inner {
+      position: relative;
+      height: 360px;
+      border-radius: 16px;
+      background: radial-gradient(circle at 50% 40%, #8A1C1C, #380404);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      color: var(--gold-pale);
+      overflow: hidden;
+    }
+
+    .play-teaser-btn {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      border: 3px solid var(--gold-pale);
+      background: rgba(125, 10, 10, 0.85);
+      color: var(--gold-pale);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      margin-bottom: 18px;
+      box-shadow: 0 0 30px rgba(229, 193, 88, 0.55);
+      transition: transform 0.25s ease;
+    }
+
+    .play-teaser-btn:hover { transform: scale(1.1); }
+
+    /* Teaser Modal */
+    #teaser-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 5000;
+      background: rgba(20, 4, 4, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    #teaser-modal.open { display: flex; }
+
+    .modal-box {
+      position: relative;
+      width: min(100%, 760px);
+      border-radius: 22px;
+      border: 3px solid var(--gold-light);
+      background: #230606;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-screen {
+      position: relative;
+      height: 390px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 36px;
+      color: var(--gold-pale);
+      transition: background 0.9s ease;
+    }
+
+    .modal-progress-wrap {
+      height: 5px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    #modal-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-pale));
+      transition: width 0.2s linear;
+    }
+
+    .modal-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      background: #140303;
+      color: var(--gold-pale);
+    }
+
+    /* ================= 10. VENUE ================= */
+    #venue {
+      background: linear-gradient(180deg, #EFE0C4 0%, var(--ivory) 100%);
+      text-align: center;
+    }
+
+    .venue-card {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 46px 32px;
+      border-radius: 28px;
+      background: linear-gradient(160deg, #FFF9EE, #F5E6CB);
+      border: 3px solid var(--gold);
+      box-shadow: var(--shadow-royal);
+    }
+
+    .venue-place {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.7rem, 3.5vw, 2.3rem);
+      color: var(--maroon);
+      margin-bottom: 10px;
+    }
+
+    /* ================= 11. RSVP FORM ================= */
+    #rsvp {
+      background: linear-gradient(180deg, var(--ivory) 0%, #F2E0C3 100%);
+    }
+
+    .rsvp-card {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 42px 32px;
+      border-radius: 26px;
+      background: #FFFBF2;
+      border: 3px solid var(--gold);
+      box-shadow: var(--shadow-royal);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      color: var(--maroon);
+      margin-bottom: 8px;
+      font-size: 0.96rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(201, 151, 44, 0.7);
+      background: #FFFDF8;
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--text-dark);
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--maroon);
+      box-shadow: 0 0 0 3px rgba(125, 10, 10, 0.12);
+    }
+
+    .attendance-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .att-btn {
+      padding: 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--gold);
+      background: #FFFDF8;
+      color: var(--text-dark);
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .att-btn.active {
+      background: var(--maroon);
+      color: var(--gold-pale);
+      border-color: var(--maroon-deep);
+    }
+
+    #rsvp-thankyou {
+      display: none;
+      text-align: center;
+      padding: 24px 12px;
+    }
+
+    /* ================= 12. COASTAL SUNSET FOOTER ================= */
+    footer {
+      position: relative;
+      background: linear-gradient(180deg, #F6CE94 0%, #EC9662 42%, #9A3B48 75%, #241938 100%);
+      color: #FFF8EC;
+      text-align: center;
+      padding: 84px 20px 0;
+      overflow: hidden;
+    }
+
+    .footer-crest {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--maroon), var(--maroon-deep));
+      border: 3px solid var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.5rem;
+      color: var(--gold-pale);
+      box-shadow: 0 0 24px rgba(247, 227, 155, 0.55);
+    }
+
+    .footer-scene {
+      width: 100%;
+      display: block;
+      margin-top: 28px;
+      height: auto;
+      max-height: 280px;
+    }
+
+    .footer-copy {
+      background: #180E27;
+      color: var(--gold-pale);
+      padding: 14px 20px;
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 768px) {
+      .countdown-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+      .couple-grid {
+        grid-template-columns: 1fr;
+        max-width: 380px;
+      }
+      .timeline-thread {
+        left: 26px;
+      }
+      #floating-doli {
+        left: 26px;
+        width: 44px;
+        height: 44px;
+      }
+      .timeline-item {
+        width: 100%;
+        padding: 18px 14px 18px 66px;
+        text-align: left !important;
+      }
+      .timeline-item.right {
+        left: 0;
+      }
+      .door-inner-arch {
+        inset: 38px 16px;
+      }
+    }
+  </style>
+</head>
+<body class="curtain-locked">
+
+  <!-- Global Falling Rose Petals Canvas -->
+  <canvas id="petals-canvas"></canvas>
+
+  <!-- 1. OPENING PALACE DOORS CURTAIN -->
+  <div id="curtain-overlay" aria-label="Palace Doors Opening Curtain">
+    <div class="door door-left">
+      <div class="door-border-panel"></div>
+      <div class="door-inner-arch">
+        <div class="door-stud" style="top:18%; left:18px;"></div>
+        <div class="door-stud" style="top:45%; left:18px;"></div>
+        <div class="door-stud" style="top:72%; left:18px;"></div>
+        <div class="door-stud" style="top:18%; right:18px;"></div>
+        <div class="door-stud" style="top:45%; right:18px;"></div>
+        <div class="door-stud" style="top:72%; right:18px;"></div>
+      </div>
+    </div>
+    <div class="door door-right">
+      <div class="door-border-panel"></div>
+      <div class="door-inner-arch">
+        <div class="door-stud" style="top:18%; left:18px;"></div>
+        <div class="door-stud" style="top:45%; left:18px;"></div>
+        <div class="door-stud" style="top:72%; left:18px;"></div>
+        <div class="door-stud" style="top:18%; right:18px;"></div>
+        <div class="door-stud" style="top:45%; right:18px;"></div>
+        <div class="door-stud" style="top:72%; right:18px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="curtain-center-ui">
+    <div class="am-crest-btn-wrap">
+      <div class="am-crest">
+        <div class="am-crest-inner">
+          <span class="font-cinzel" style="font-size:2.4rem; font-weight:900; letter-spacing:0.06em;">AP</span>
+          <span class="font-odia" style="font-size:0.82rem; color:#F7E39B;">ଶୁଭ ବିବାହ</span>
+        </div>
+      </div>
+      <button id="open-invitation-btn" class="btn-royal" type="button">Open Invitation</button>
+    </div>
+  </div>
+
+  <!-- Floating Music Toggle Button -->
+  <button id="music-toggle" type="button" title="Toggle Bollywood Wedding Music" aria-label="Toggle Bollywood Wedding Music">
+    <svg id="music-icon-off" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 18V5l12-2v13"></path>
+      <circle cx="6" cy="18" r="3"></circle>
+      <circle cx="18" cy="16" r="3"></circle>
+      <line x1="2" y1="2" x2="22" y2="22"></line>
+    </svg>
+    <svg id="music-icon-on" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+      <path d="M9 18V5l12-2v13"></path>
+      <circle cx="6" cy="18" r="3"></circle>
+      <circle cx="18" cy="16" r="3"></circle>
+    </svg>
+  </button>
+
+  <!-- Optional Custom Bollywood Song Audio Element: paste a direct MP3 URL inside src="" to use your own track -->
+  <audio id="customBollywoodAudio" loop src=""></audio>
+
+  <!-- 2. HERO SECTION -->
+  <section id="hero">
+    <div class="hero-rays"></div>
+    <div class="hero-content">
+      <div class="hero-top-tag">Shubh Vivah</div>
+      <div class="hero-odia-tag">ଶୁଭ ବିବାହ</div>
+      <h1 class="hero-names">
+        ABINASH
+        <span class="hero-amp">&amp;</span>
+        PRATIKHYA
+      </h1>
+      <div class="hero-date-pill">31st January 2027 &bull; Kataka, Odisha</div>
+      <br />
+      <a href="#blessings" class="scroll-down-btn">
+        <span>Scroll Down</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </a>
+    </div>
+
+    <!-- Palace Dome Silhouettes -->
+    <svg class="palace-silhouette" viewBox="0 0 1440 220" preserveAspectRatio="none" fill="#4E0505">
+      <path d="M0,220 L0,175 L60,175 L60,145 Q75,115 90,145 L90,175 L160,175 L160,130 C160,95 190,82 195,62 C200,82 230,95 230,130 L230,175 L310,175 L310,150 Q335,120 360,150 L360,175 L470,175 L470,128 C470,82 520,62 530,36 C540,62 590,82 590,128 L590,175 L630,175 L630,115 C630,52 708,34 720,4 C732,34 810,52 810,115 L810,175 L850,175 L850,128 C850,82 900,62 910,36 C920,62 970,82 970,128 L970,175 L1080,175 L1080,150 Q1105,120 1130,150 L1130,175 L1210,175 L1210,130 C1210,95 1240,82 1245,62 C1250,82 1280,95 1280,130 L1280,175 L1350,175 L1350,145 Q1365,115 1380,145 L1380,175 L1440,175 L1440,220 Z" opacity="0.88"/>
+    </svg>
+  </section>
+
+  <!-- 3. BLESSINGS & MANDALAS -->
+  <section id="blessings">
+    <svg class="mandala-corner mandala-tl" viewBox="0 0 200 200" fill="none" stroke="#C9972C" stroke-width="1.2">
+      <circle cx="100" cy="100" r="92"/>
+      <circle cx="100" cy="100" r="74" stroke-dasharray="4 4"/>
+      <circle cx="100" cy="100" r="52"/>
+      <circle cx="100" cy="100" r="26"/>
+      <g stroke="#7D0A0A">
+        <path d="M100 8 Q125 54 100 100 Q75 54 100 8Z"/>
+        <path d="M100 192 Q125 146 100 100 Q75 146 100 192Z"/>
+        <path d="M8 100 Q54 75 100 100 Q54 125 8 100Z"/>
+        <path d="M192 100 Q146 75 100 100 Q146 125 192 100Z"/>
+        <path d="M35 35 Q85 50 100 100 Q50 85 35 35Z"/>
+        <path d="M165 35 Q115 50 100 100 Q150 85 165 35Z"/>
+        <path d="M35 165 Q85 150 100 100 Q50 115 35 165Z"/>
+        <path d="M165 165 Q115 150 100 100 Q150 115 165 165Z"/>
+      </g>
+    </svg>
+    <svg class="mandala-corner mandala-br" viewBox="0 0 200 200" fill="none" stroke="#C9972C" stroke-width="1.2">
+      <circle cx="100" cy="100" r="92"/>
+      <circle cx="100" cy="100" r="74" stroke-dasharray="4 4"/>
+      <circle cx="100" cy="100" r="52"/>
+      <circle cx="100" cy="100" r="26"/>
+      <g stroke="#115E63">
+        <path d="M100 8 Q125 54 100 100 Q75 54 100 8Z"/>
+        <path d="M100 192 Q125 146 100 100 Q75 146 100 192Z"/>
+        <path d="M8 100 Q54 75 100 100 Q54 125 8 100Z"/>
+        <path d="M192 100 Q146 75 100 100 Q146 125 192 100Z"/>
+      </g>
+    </svg>
+
+    <div class="container reveal">
+      <div class="blessings-card">
+        <span class="section-eyebrow">Together with their families</span>
+        <div class="section-odia">ପରିବାର ସହିତ</div>
+        <div class="gold-divider"><span></span><i></i><span></span></div>
+        <p class="blessings-text">
+          “request the honour of your presence to celebrate the union of two souls and the joining of two families.”
+        </p>
+        <p class="blessings-odia">
+          ଦୁଇ ହୃଦୟ, ଦୁଇ ପରିବାର, ଏକ ସୁନ୍ଦର ଆରମ୍ଭ
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. LIVE COUNTDOWN TIMER -->
+  <section id="countdown">
+    <div class="container reveal">
+      <div class="section-header">
+        <span class="section-eyebrow">Counting the moments</span>
+        <h2 class="section-title">The Royal Countdown</h2>
+        <div class="section-odia">ସମୟର ଗଣନା</div>
+        <div class="gold-divider"><span></span><i></i><span></span></div>
+      </div>
+
+      <div class="countdown-grid">
+        <div class="arch-card arch-days">
+          <div class="cd-number" id="cd-days">00</div>
+          <div class="cd-label">Days</div>
+        </div>
+        <div class="arch-card arch-hours">
+          <div class="cd-number" id="cd-hours">00</div>
+          <div class="cd-label">Hours</div>
+        </div>
+        <div class="arch-card arch-minutes">
+          <div class="cd-number" id="cd-minutes">00</div>
+          <div class="cd-label">Minutes</div>
+        </div>
+        <div class="arch-card arch-seconds">
+          <div class="cd-number" id="cd-seconds">00</div>
+          <div class="cd-label">Seconds</div>
+        </div>
+      </div>
+      <div id="countdown-status"></div>
+    </div>
+  </section>
+
+  <!-- 5. SCRATCH-TO-REVEAL CARD -->
+  <section id="save-the-date">
+    <div class="container reveal">
+      <div class="section-header">
+        <span class="section-eyebrow">A secret awaits</span>
+        <h2 class="section-title">Save The Date</h2>
+        <div class="section-odia">ତାରିଖ ମନେ ରଖନ୍ତୁ</div>
+        <div class="gold-divider"><span></span><i></i><span></span></div>
+      </div>
+
+      <div class="scratch-wrapper" id="scratch-wrapper">
+        <div class="scratch-secret">
+          <div class="font-script" style="font-size:1.85rem; color:#FDEBC8;">We Are Getting Married</div>
+          <div class="date-big">31st Jan 2027</div>
+          <div class="place">Celebration Mandap, Kataka, Odisha</div>
+        </div>
+        <canvas id="scratch-canvas"></canvas>
+      </div>
+
+      <div class="scratch-controls">
+        <button class="btn-outline-gold" id="scratch-reveal-btn" type="button">Reveal Date</button>
+        <button class="btn-outline-gold" id="scratch-reset-btn" type="button">Reset Foil</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. THE GROOM & THE BRIDE -->
+  <section id="couple">
+    <div class="container reveal">
+      <div class="section-header">
+        <span class="section-eyebrow">Made for each other</span>
+        <h2 class="section-title">The Royal Couple</h2>
+        <div class="gold-divider"><span></span><i></i><span></span></div>
+      </div>
+
+      <div class="couple-grid">
+        <!-- Groom -->
+        <div class="couple-card">
+          <div class="couple-arch groom">
+            <div class="couple-portrait">
+              <img
+                src="https://i.ibb.co/fYx46PJz/Gemini-Generated-Image-db42d86657bf4a26.png"
+                alt="Abinash - The Groom"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/400x500/4E0505/F7E39B?text=Abinash';"
+              />
+            </div>
+          </div>
+          <div class="couple-role">The Groom</div>
+          <div class="couple-name">ABINASH</div>
+          <div class="couple-odia">ବର</div>
+          <p style="margin-top:8px; font-size:0.98rem; color:#5A2F1C; font-style:italic; max-width:300px; margin-left:auto; margin-right:auto;">
+            Only son of Shri Bishnu Charan Mohanty and Smt. Anjana Sahoo
+          </p>
+        </div>
+
+        <!-- Bride -->
+        <div class="couple-card">
+          <div class="couple-arch bride">
+            <div class="couple-portrait">
+              <img
+                src="https://i.ibb.co/C5R13rD6/Gemini-Generated-Image-f34ca6730afb3c7f.png"
+                alt="Pratikhya - The Bride"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/400x500/102D54/F7E39B?text=Pratikhya';"
+              />
+            </div>
+          </div>
+          <div class="couple-role">The Bride</div>
+          <div class="couple-name">PRATIKHYA</div>
+          <div class="couple-odia">କନ୍ୟା</div>
+          <p style="margin-top:8px; font-size:0.98rem; color:#5A2F1C; font-style:italic; max-width:300px; margin-left:auto; margin-right:auto;">
+            Younger daughter of Shri Pratap Kumar Mohanty &amp; Smt. Illa Mohanty
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. INTERACTIVE EVENTS TIMELINE -->
+  <section id="events">
+    <div class="container reveal">
+      <div class="section-header">
+        <span class="section-eyebrow">Join the celebrations</span>
+        <h2 class="section-title">Wedding Events</h2>
+        <div class="section-odia">ମାଙ୍ଗଳିକ କାର୍ଯ୍ୟସୂଚୀ</div>
+        <div class="gold-divider"><span></span><i></i><span></span></div>
+      </div>
+
+      <div class="timeline-container" id="timeline-container">
+        <div class="timeline-thread"></div>
+
+        <!-- Floating Golden Doli / Palanquin SVG -->
+        <svg id="floating-doli" viewBox="0 0 64 64" fill="none">
+          <line x1="2" y1="22" x2="62" y2="22" stroke="#7D0A0A" stroke-width="4" stroke-linecap="round"/>
+          <path d="M14 22 L18 14 Q32 6 46 14 L50 22 Z" fill="#E5C158" stroke="#7D0A0A" stroke-width="2"/>
+          <rect x="15" y="22" width="34" height="26" rx="5" fill="#7D0A0A" stroke="#E5C158" stroke-width="2.5"/>
+          <path d="M21 48 L21 30 Q32 24 43 30 L43 48" stroke="#F7E39B" stroke-width="2" fill="none"/>
+          <circle cx="32" cy="10" r="3" fill="#FFF2B2"/>
+        </svg>
+
+        <!-- Event 1 -->
+        <div class="timeline-item left">
+          <div class="velvet-scroll">
+            <div class="event-title">Baarat</div>
+            <div class="event-odia">ବରାତ &mdash; The Groom's Procession</div>
+            <div class="event-meta">31st Jan 2027 &bull; 7:00 PM onwards</div>
+            <div class="event-meta">Celebration Mandap, Kataka, Odisha</div>
+          </div>
+        </div>
+
+        <!-- Event 2 -->
+        <div class="timeline-item right">
+          <div class="velvet-scroll">
+            <div class="event-title">Varmala</div>
+            <div class="event-odia">ବରମାଳା</div>
+            <div class="event-meta">31st Jan 2027 &bull; 8:00 PM onwards</div>
+            <div class="event-meta">Kataka, Odisha</div>
+          </div>
+        </div>
+
+        <!-- Event 3 -->
+        <div class="timeline-item left">
+          <div class="velvet-scroll">
+            <div class="event-title">Reception</div>
+            <div class="event-odia">ରାଜକୀୟ ଭୋଜ &mdash; A royal feast for everyone</div>
+            <div class="event-meta">3rd Feb 2027 &bull; 7:00 PM onwards</div>
+            <div class="event-meta">Kalinga Palace, CDA, Kataka, Odisha</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. THE VENUE & DIRECTION MAPS -->
+  <section id="venue">
+    <div class="container reveal">
+      <div class="section-header">
+        <span class="section-eyebrow">Where hearts unite</span>
+        <h2 class="section-title">THE VENUES</h2>
+        <div class="section-odia">ସ୍ଥାନ ଓ ଦିଗନିର୍ଦ୍ଦେଶ</div>
+        <div class="gold-divider"><span></span><i></i><span></span></div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:28px; max-width:980px; margin:0 auto;">
+        <!-- Celebration Mandap -->
+        <div class="venue-card" style="width:100%; max-width:none; padding:32px 24px;">
+          <div class="venue-place" style="font-size:1.55rem;">Celebration Mandap</div>
+          <p style="font-size:1rem; color:#5A2F1C; margin-bottom:16px;">
+            <strong>Kataka, Odisha</strong><br />
+            Wedding Ceremony &amp; Baarat &bull; 31st January 2027
+          </p>
+          <div style="border-radius:16px; overflow:hidden; border:2px solid var(--gold); margin-bottom:20px; height:240px; background:#F3E4CC;">
+            <iframe
+              title="Celebration Mandap, Kataka, Odisha"
+              width="100%"
+              height="100%"
+              style="border:0;"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://maps.google.com/maps?q=Celebration%20Mandap,%20Cuttack,%20Odisha&t=&z=14&ie=UTF8&iwloc=&output=embed"
+            ></iframe>
+          </div>
+          <a
+            class="btn-royal"
+            style="display:inline-block; text-decoration:none; padding:12px 26px; font-size:0.85rem;"
+            href="https://www.google.com/maps/search/?api=1&query=Celebration+Mandap,+Cuttack,+Odisha"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Get Directions
+          </a>
+        </div>
+
+        <!-- Kalinga Palace -->
+        <div class="venue-card" style="width:100%; max-width:none; padding:32px 24px;">
+          <div class="venue-place" style="font-size:1.55rem;">Kalinga Palace</div>
+          <p style="font-size:1rem; color:#5A2F1C; margin-bottom:16px;">
+            <strong>CDA, Kataka, Odisha</strong><br />
+            Reception &bull; 3rd February 2027 &bull; 7:00 PM onwards
+          </p>
+          <div style="border-radius:16px; overflow:hidden; border:2px solid var(--gold); margin-bottom:20px; height:240px; background:#F3E4CC;">
+            <iframe
+              title="Kalinga Palace, CDA, Kataka, Odisha"
+              width="100%"
+              height="100%"
+              style="border:0;"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://maps.google.com/maps?q=Kalinga%20Palace,%20CDA,%20Cuttack,%20Odisha&t=&z=14&ie=UTF8&iwloc=&output=embed"
+            ></iframe>
+          </div>
+          <a
+            class="btn-royal"
+            style="display:inline-block; text-decoration:none; padding:12px 26px; font-size:0.85rem;"
+            href="https://www.google.com/maps/search/?api=1&query=Kalinga+Palace,+CDA,+Cuttack,+Odisha"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Get Directions
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    /* ================= 1. CURTAIN & BOLLYWOOD WEDDING AUDIO ENGINE ================= */
+    const curtainOverlay = document.getElementById('curtain-overlay');
+    const openBtn = document.getElementById('open-invitation-btn');
+    const musicToggle = document.getElementById('music-toggle');
+    const iconOn = document.getElementById('music-icon-on');
+    const iconOff = document.getElementById('music-icon-off');
+    const customAudio = document.getElementById('customBollywoodAudio');
+
+    let audioCtx = null;
+    let isPlaying = false;
+    let stepTimer = null;
+    let masterGain = null;
+    let echoInput = null;
+    let noiseBuffer = null;
+    let stepIdx = 0;
+
+    // Joyful celebratory D Major / Pentatonic scale frequencies
+    const D3 = 146.83, Fs3 = 185.00, G3 = 196.00, A3 = 220.00, B3 = 246.94;
+    const D4 = 293.66, E4 = 329.63, Fs4 = 369.99, G4 = 392.00, A4 = 440.00, B4 = 493.88;
+    const D5 = 587.33, E5 = 659.25, Fs5 = 739.99, G5 = 783.99, A5 = 880.00;
+
+    // Lush Bollywood string chord progression (D - Bm - G - A)
+    const chords = [
+      [D3, Fs3, A3, D4],
+      [B3 * 0.5, D3, Fs3, B3],
+      [G3, B3, D4, G4],
+      [A3, 277.18, E4, A4]
+    ];
+
+    // Upbeat plucked Santoor / Tumbi arpeggio patterns per chord
+    const arps = [
+      [D4, Fs4, A4, D5, A4, Fs4, A4, D5],
+      [D4, Fs4, B4, D5, B4, Fs4, D5, B4],
+      [D4, G4, B4, D5, B4, G4, B4, G4],
+      [E4, A4, 554.37, E5, A4, E4, A4, 554.37]
+    ];
+
+    // Festive Bollywood wedding melody lead (64 steps = 4 bars)
+    const melodyPattern = [
+      A4, 0, A4, Fs4, G4, 0, A4, 0,  B4, 0, A4, G4, Fs4, 0, D4, 0,
+      Fs4, 0, Fs4, D4, E4, 0, Fs4, 0, G4, 0, Fs4, E4, D4, 0, 0, 0,
+      G4, 0, G4, B4, D5, 0, B4, 0,   A4, 0, G4, Fs4, E4, 0, D4, 0,
+      E4, 0, Fs4, 0, G4, 0, A4, 0,   D5, 0, 0, B4, A4, 0, 0, 0
+    ];
+
+    function setupAudioGraph() {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return false;
+      audioCtx = new AudioContext();
+
+      masterGain = audioCtx.createGain();
+      masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+      masterGain.connect(audioCtx.destination);
+
+      // Reusable white noise buffer for dholki slaps & claps
+      const bufferSize = audioCtx.sampleRate * 0.4;
+      noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = Math.random() * 2 - 1;
+      }
+
+      // Bright festive delay/reverb send for santoor & lead melody
+      const delay = audioCtx.createDelay();
+      delay.delayTime.setValueAtTime(0.28, audioCtx.currentTime);
+      const feedback = audioCtx.createGain();
+      feedback.gain.setValueAtTime(0.24, audioCtx.currentTime);
+      const delayFilter = audioCtx.createBiquadFilter();
+      delayFilter.type = 'lowpass';
+      delayFilter.frequency.setValueAtTime(2200, audioCtx.currentTime);
+
+      echoInput = audioCtx.createGain();
+      echoInput.gain.setValueAtTime(1.0, audioCtx.currentTime);
+      echoInput.connect(masterGain);
+      echoInput.connect(delay);
+      delay.connect(delayFilter);
+      delayFilter.connect(feedback);
+      feedback.connect(delay);
+      delayFilter.connect(masterGain);
+
+      return true;
+    }
+
+    // Punchy Bollywood 4-on-the-floor kick / dholki bass
+    function playKick(when, velocity = 1.0) {
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(155, when);
+      osc.frequency.exponentialRampToValueAtTime(48, when + 0.14);
+
+      gain.gain.setValueAtTime(0.0001, when);
+      gain.gain.exponentialRampToValueAtTime(0.32 * velocity, when + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, when + 0.22);
+
+      osc.connect(gain);
+      gain.connect(masterGain);
+      osc.start(when);
+      osc.stop(when + 0.24);
+    }
+
+    // Crisp Bollywood hand-clap / dholki slap on beats 2 & 4
+    function playClap(when, velocity = 1.0) {
+      if (!audioCtx || !noiseBuffer) return;
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = noiseBuffer;
+      const bp = audioCtx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(1450, when);
+      bp.Q.setValueAtTime(1.6, when);
+
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.0001, when);
+      gain.gain.exponentialRampToValueAtTime(0.16 * velocity, when + 0.004);
+      gain.gain.exponentialRampToValueAtTime(0.0001, when + 0.09);
+
+      noise.connect(bp);
+      bp.connect(gain);
+      gain.connect(masterGain);
+      noise.start(when);
+      noise.stop(when + 0.10);
+    }
+
+    // Bouncy shaker / ghungroo off-beat groove
+    function playShaker(when, velocity = 1.0) {
+      if (!audioCtx || !noiseBuffer) return;
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = noiseBuffer;
+      const hp = audioCtx.createBiquadFilter();
+      hp.type = 'highpass';
+      hp.frequency.setValueAtTime(5200, when);
+
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.0001, when);
+      gain.gain.exponentialRampToValueAtTime(0.06 * velocity, when + 0.003);
+      gain.gain.exponentialRampToValueAtTime(0.0001, when + 0.045);
+
+      noise.connect(hp);
+      hp.connect(gain);
+      gain.connect(masterGain);
+      noise.start(when);
+      noise.stop(when + 0.055);
+    }
+
+    // Bright plucked Santoor / Tumbi note
+    function playSantoor(when, freq, velocity = 1.0) {
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      osc.type = 'triangle';
+      osc2.type = 'sawtooth';
+      osc.frequency.setValueAtTime(freq, when);
+      osc2.frequency.setValueAtTime(freq * 2, when);
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(3400, when);
+      filter.frequency.exponentialRampToValueAtTime(900, when + 0.18);
+
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.0001, when);
+      gain.gain.exponentialRampToValueAtTime(0.08 * velocity, when + 0.006);
+      gain.gain.exponentialRampToValueAtTime(0.0001, when + 0.24);
+
+      osc.connect(filter);
+      osc2.connect(filter);
+      filter.connect(gain);
+      gain.connect(echoInput);
+
+      osc.start(when);
+      osc2.start(when);
+      osc.stop(when + 0.26);
+      osc2.stop(when + 0.26);
+    }
+
+    // Lush romantic Bollywood string pad chord
+    function playStringChord(when, freqs, dur) {
+      if (!audioCtx) return;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(1150, when);
+
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.0001, when);
+      gain.gain.exponentialRampToValueAtTime(0.045, when + 0.35);
+      gain.gain.setValueAtTime(0.042, when + dur - 0.35);
+      gain.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+
+      filter.connect(gain);
+      gain.connect(masterGain);
+
+      freqs.forEach((f) => {
+        const osc = audioCtx.createOscillator();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(f, when);
+        osc.connect(filter);
+        osc.start(when);
+        osc.stop(when + dur + 0.05);
+      });
+    }
+
+    // Joyful festive Bollywood melody lead
+    function playLeadNote(when, freq, dur = 0.28) {
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, when);
+
+      const osc2 = audioCtx.createOscillator();
+      osc2.type = 'sine';
+      osc2.frequency.setValueAtTime(freq * 1.004, when);
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(2600, when);
+
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.0001, when);
+      gain.gain.exponentialRampToValueAtTime(0.14, when + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+
+      osc.connect(filter);
+      osc2.connect(filter);
+      filter.connect(gain);
+      gain.connect(echoInput);
+
+      osc.start(when);
+      osc2.start(when);
+      osc.stop(when + dur + 0.04);
+      osc2.stop(when + dur + 0.04);
+    }
+
+    function playBollywoodStep() {
+      if (!audioCtx || !isPlaying) return;
+      const now = audioCtx.currentTime;
+      const step = stepIdx % 64;
+      const bar = Math.floor(step / 16);
+      const localStep = step % 16;
+
+      // Trigger lush string chord at the start of each bar
+      if (localStep === 0) {
+        playStringChord(now, chords[bar], 2.25);
+      }
+
+      // Bouncy 4-beat Bollywood dholki / kick-clap groove
+      if (localStep % 4 === 0) {
+        playKick(now, 1.0);
+      } else if (localStep === 6 || localStep === 14) {
+        playKick(now, 0.55); // syncopated dholki bounce
+      }
+      if (localStep === 4 || localStep === 12) {
+        playClap(now, 0.95);
+      }
+      if (localStep % 2 === 1) {
+        playShaker(now, localStep % 4 === 3 ? 0.9 : 0.55);
+      }
+
+      // Sparkling santoor/tumbi arpeggio on eighth notes
+      if (localStep % 2 === 0) {
+        const arpNote = arps[bar][(localStep / 2) % arps[bar].length];
+        playSantoor(now, arpNote, 0.85);
+      }
+
+      // Joyful Bollywood wedding melody lead
+      const leadFreq = melodyPattern[step];
+      if (leadFreq) {
+        playLeadNote(now, leadFreq, 0.32);
+      }
+
+      stepIdx++;
+    }
+
+    function toggleMusic(forcePlay = false) {
+      isPlaying = forcePlay ? true : !isPlaying;
+
+      // If user pasted a direct MP3 URL in #customBollywoodAudio, play that instead
+      if (customAudio && customAudio.getAttribute('src').trim() !== '') {
+        if (isPlaying) {
+          musicToggle.classList.add('playing');
+          iconOn.style.display = 'block';
+          iconOff.style.display = 'none';
+          customAudio.play().catch(() => {});
+        } else {
+          musicToggle.classList.remove('playing');
+          iconOn.style.display = 'none';
+          iconOff.style.display = 'block';
+          customAudio.pause();
+        }
+        return;
+      }
+
+      if (!audioCtx) {
+        if (!setupAudioGraph()) return;
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
+
+      if (isPlaying) {
+        musicToggle.classList.add('playing');
+        iconOn.style.display = 'block';
+        iconOff.style.display = 'none';
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+        masterGain.gain.exponentialRampToValueAtTime(0.85, now + 0.45);
+
+        clearInterval(stepTimer);
+        playBollywoodStep();
+        stepTimer = setInterval(playBollywoodStep, 145);
+      } else {
+        musicToggle.classList.remove('playing');
+        iconOn.style.display = 'none';
+        iconOff.style.display = 'block';
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+        masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.3);
+
+        clearInterval(stepTimer);
+      }
+    }
+
+    musicToggle.addEventListener('click', () => toggleMusic(false));
+
+    openBtn.addEventListener('click', () => {
+      curtainOverlay.classList.add('opened');
+      document.body.classList.remove('curtain-locked');
+      burstPetals(45);
+      toggleMusic(true);
+    });
+
+    /* ================= 2. FALLING ROSE PETALS CANVAS ================= */
+    const pCanvas = document.getElementById('petals-canvas');
+    const pCtx = pCanvas.getContext('2d');
+    let petals = [];
+
+    function resizePetalsCanvas() {
+      pCanvas.width = window.innerWidth;
+      pCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizePetalsCanvas);
+    resizePetalsCanvas();
+
+    function createPetal(burst = false) {
+      const colors = ['#C81D3A', '#E84A5F', '#F48FB1', '#E5C158', '#D96B1A'];
+      return {
+        x: burst ? window.innerWidth / 2 + (Math.random() - 0.5) * 140 : Math.random() * window.innerWidth,
+        y: burst ? window.innerHeight * 0.45 : -20 - Math.random() * 120,
+        size: 5 + Math.random() * 7,
+        speedY: burst ? -4 - Math.random() * 5 : 0.9 + Math.random() * 1.4,
+        speedX: burst ? (Math.random() - 0.5) * 9 : (Math.random() - 0.5) * 0.9,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.05,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        burst
+      };
+    }
+
+    for (let i = 0; i < 32; i++) petals.push(createPetal(false));
+
+    function burstPetals(count = 40) {
+      for (let i = 0; i < count; i++) petals.push(createPetal(true));
+    }
+
+    function animatePetals() {
+      pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+      for (let i = petals.length - 1; i >= 0; i--) {
+        const p = petals[i];
+        p.x += p.speedX + Math.sin(p.angle) * 0.45;
+        p.y += p.speedY;
+        p.angle += p.spin;
+        if (p.burst) p.speedY += 0.14;
+
+        pCtx.save();
+        pCtx.translate(p.x, p.y);
+        pCtx.rotate(p.angle);
+        pCtx.fillStyle = p.color;
+        pCtx.globalAlpha = 0.82;
+        pCtx.beginPath();
+        pCtx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+        pCtx.fill();
+        pCtx.restore();
+
+        if (p.y > pCanvas.height + 30) {
+          if (p.burst) {
+            petals.splice(i, 1);
+          } else {
+            petals[i] = createPetal(false);
+          }
+        }
+      }
+      requestAnimationFrame(animatePetals);
+    }
+    animatePetals();
+
+    /* ================= 3. SCROLL REVEAL & FLOATING DOLI ================= */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    const timeline = document.getElementById('timeline-container');
+    const doli = document.getElementById('floating-doli');
+
+    function updateDoliPosition() {
+      const rect = timeline.getBoundingClientRect();
+      const viewMid = window.innerHeight * 0.52;
+      const progress = Math.max(0, Math.min(1, (viewMid - rect.top) / rect.height));
+      const maxTop = Math.max(0, timeline.offsetHeight - 70);
+      doli.style.top = `${progress * maxTop}px`;
+    }
+    window.addEventListener('scroll', updateDoliPosition, { passive: true });
+    updateDoliPosition();
+
+    /* ================= 4. LIVE COUNTDOWN TIMER ================= */
+    const targetTime = new Date('2027-01-31T00:00:00+05:30').getTime();
+    const cdDays = document.getElementById('cd-days');
+    const cdHours = document.getElementById('cd-hours');
+    const cdMinutes = document.getElementById('cd-minutes');
+    const cdSeconds = document.getElementById('cd-seconds');
+    const cdStatus = document.getElementById('countdown-status');
+
+    function updateCountdown() {
+      const now = Date.now();
+      let diff = targetTime - now;
+      if (diff >= 0) {
+        cdStatus.textContent = 'Until the Royal Union Begins';
+      } else {
+        diff = Math.abs(diff);
+        cdStatus.textContent = 'Happily Married — Celebrating Forever';
+      }
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      cdDays.textContent = String(d).padStart(2, '0');
+      cdHours.textContent = String(h).padStart(2, '0');
+      cdMinutes.textContent = String(m).padStart(2, '0');
+      cdSeconds.textContent = String(s).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* ================= 5. SCRATCH-TO-REVEAL CANVAS ================= */
+    const sCanvas = document.getElementById('scratch-canvas');
+    const sCtx = sCanvas.getContext('2d');
+    const sWrapper = document.getElementById('scratch-wrapper');
+    let scratching = false;
+
+    function initScratchFoil() {
+      sCanvas.width = sWrapper.clientWidth;
+      sCanvas.height = sWrapper.clientHeight;
+      sCanvas.style.opacity = '1';
+      sCanvas.style.pointerEvents = 'auto';
+
+      const grad = sCtx.createLinearGradient(0, 0, sCanvas.width, sCanvas.height);
+      grad.addColorStop(0, '#A9781A');
+      grad.addColorStop(0.35, '#F5D97E');
+      grad.addColorStop(0.65, '#C9972C');
+      grad.addColorStop(1, '#8D5F0D');
+      sCtx.globalCompositeOperation = 'source-over';
+      sCtx.fillStyle = grad;
+      sCtx.fillRect(0, 0, sCanvas.width, sCanvas.height);
+
+      sCtx.fillStyle = '#4E0505';
+      sCtx.font = 'bold 22px "Cinzel Decorative", serif';
+      sCtx.textAlign = 'center';
+      sCtx.fillText('SCRATCH HERE', sCanvas.width / 2, sCanvas.height / 2 - 4);
+      sCtx.font = 'italic 16px "Playfair Display", serif';
+      sCtx.fillText('to reveal the date', sCanvas.width / 2, sCanvas.height / 2 + 24);
+    }
+
+    function scratchAt(clientX, clientY) {
+      const rect = sCanvas.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      sCtx.globalCompositeOperation = 'destination-out';
+      sCtx.beginPath();
+      sCtx.arc(x, y, 26, 0, Math.PI * 2);
+      sCtx.fill();
+    }
+
+    sCanvas.addEventListener('pointerdown', (e) => { scratching = true; scratchAt(e.clientX, e.clientY); });
+    window.addEventListener('pointerup', () => { scratching = false; });
+    sCanvas.addEventListener('pointermove', (e) => { if (scratching) scratchAt(e.clientX, e.clientY); });
+
+    document.getElementById('scratch-reveal-btn').addEventListener('click', () => {
+      sCanvas.style.opacity = '0';
+      sCanvas.style.pointerEvents = 'none';
+      burstPetals(28);
+    });
+    document.getElementById('scratch-reset-btn').addEventListener('click', initScratchFoil);
+    window.addEventListener('load', initScratchFoil);
+  </script>
+</body>
+</html>
